@@ -144,8 +144,14 @@ epsRoutes.post('/init', async (c) => {
       redirectUrl: epsResult.gatewayPageURL,
     });
   } catch (err) {
-    console.error('[eps init]', err.response?.data || err.message);
-    return c.json({ error: 'Payment initialization failed' }, 500);
+    const epsBody = err.response?.data;
+    const detail = epsBody?.errorMessage
+      || epsBody?.ErrorMessage
+      || epsBody?.message
+      || (typeof epsBody === 'string' ? epsBody : null)
+      || err.message;
+    console.error('[eps init]', epsBody || err.message);
+    return c.json({ error: `Payment initialization failed — ${detail}` }, 500);
   }
 });
 
