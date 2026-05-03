@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Force light rendering across the whole site — supports the
+   <meta name="color-scheme" content="light only"> in index.html.
+   Without this, iOS Safari (incl. WhatsApp / FB / Instagram webviews)
+   auto-darkens inputs when the OS is in dark mode → the typed digits
+   in the phone field render as near-black text on near-black background. */
+:root { color-scheme: light; }
+
+/* Lock text-entry fields to light styling. We DON'T touch <button> — those
+   have themed bg/text via Tailwind and would lose their styling here.
+   Limited to types that actually accept text. */
+input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+textarea,
+select {
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #0F172A;
+  -webkit-text-fill-color: #0F172A; /* iOS-specific override, beats dark-mode */
+}
+input::placeholder, textarea::placeholder { color: #94A3B8; opacity: 1; }
+input:-webkit-autofill, textarea:-webkit-autofill {
+  -webkit-text-fill-color: #0F172A;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+}
+
+@layer base {
+  body { font-family: 'Hind Siliguri', 'DM Sans', system-ui, sans-serif; @apply text-slate-800 antialiased; }
+  .en { font-family: 'DM Sans', system-ui, sans-serif; }
+  /* Anek Bangla — designed for web display headings; cleaner than Hind Siliguri at large sizes */
+  .heading-bn { font-family: 'Anek Bangla', 'DM Sans', 'Hind Siliguri', sans-serif; font-feature-settings: "ss01"; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-500 px-6 py-3 font-bold text-white shadow-lg shadow-red-500/30 transition hover:bg-red-600 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-800 transition hover:border-slate-800;
+  }
+  .input {
+    @apply w-full rounded-lg border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 outline-none transition focus:border-red-500 focus:ring-4 focus:ring-red-500/10 placeholder:text-slate-400 placeholder:font-normal;
+  }
+  .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
+}
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+.pulse-dot { animation: pulse-dot 1.5s infinite; }
+
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.shimmer::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); animation: shimmer 3s infinite; }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up                 { animation: fade-in-up 0.7s ease-out backwards; }
+.fade-in-up-delay-1         { animation: fade-in-up 0.7s ease-out 0.1s backwards; }
+.fade-in-up-delay-2         { animation: fade-in-up 0.7s ease-out 0.2s backwards; }
+.fade-in-up-delay-3         { animation: fade-in-up 0.7s ease-out 0.3s backwards; }
+.fade-in-up-delay-4         { animation: fade-in-up 0.7s ease-out 0.4s backwards; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.float { animation: float 4s ease-in-out infinite; }
+
+@keyframes welcome-fade { from { opacity: 0; } to { opacity: 1; } }
+.welcome-fade { animation: welcome-fade 0.25s ease-out; }
+
+@keyframes welcome-pop {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.welcome-pop { animation: welcome-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 0.7; }
+  80%  { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.pulse-ring::after {
+  content: ''; position: absolute; inset: 0; border-radius: 9999px;
+  background: currentColor; animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes ticker-flip {
+  0%   { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.ticker-flip { animation: ticker-flip 0.4s ease-out; }
+
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(20px, -15px) scale(1.05); }
+  66%      { transform: translate(-15px, 10px) scale(0.95); }
+}
+.orb-drift   { animation: orb-drift 12s ease-in-out infinite; }
+.orb-drift-2 { animation: orb-drift 16s ease-in-out -4s infinite reverse; }
+
+@keyframes progress-fill {
+  from { width: 0%; }
+  to   { width: var(--progress, 43%); }
+}
+.progress-fill { animation: progress-fill 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards; }
+
+@keyframes progress-shine {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+.progress-shine::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+  animation: progress-shine 2.4s ease-in-out infinite;
+}
+
+@keyframes arrow-slide {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(4px); }
+}
+.group:hover .arrow-slide { animation: arrow-slide 0.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up, .fade-in-up-delay-1, .fade-in-up-delay-2, .fade-in-up-delay-3, .fade-in-up-delay-4,
+  .float, .pulse-dot, .welcome-fade, .welcome-pop,
+  .pulse-ring::after, .ticker-flip, .orb-drift, .orb-drift-2,
+  .progress-fill, .progress-shine::after, .arrow-slide { animation: none; }
+}

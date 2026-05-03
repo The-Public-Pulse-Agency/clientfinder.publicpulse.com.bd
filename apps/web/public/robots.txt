@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /checkout
+Disallow: /payment/
+Disallow: /api/
+
+# Don't crawl URLs with query strings — they're either transactional
+# (?pkg=, ?txn=, ?fbclid=) or anchor variants that the canonical handles.
+Disallow: /*?*
+
+Sitemap: https://clientfinder.publicpulse.com.bd/sitemap.xml

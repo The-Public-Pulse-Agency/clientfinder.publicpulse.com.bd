@@ -1,0 +1,34 @@
+{
+  "name": "clientfinderbd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "functions/api"
+  ],
+  "scripts": {
+    "dev": "sst dev",
+    "dev:api": "node scripts/dev-api.js",
+    "deploy": "sst deploy --stage prod",
+    "deploy:dev": "sst deploy --stage dev",
+    "remove": "sst remove",
+    "console": "sst console",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/create-admin.js",
+    "secrets:set": "node scripts/setup-secrets.js",
+    "upload-folders": "node scripts/upload-folders.js"
+  },
+  "devDependencies": {
+    "sst": "^3.3.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.1",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

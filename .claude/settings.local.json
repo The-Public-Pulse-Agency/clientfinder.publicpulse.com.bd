@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3001/health)",
+      "Bash(curl -s -X POST http://localhost:3001/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"nope@example.com\",\"password\":\"wrong\"}')",
+      "Bash(node --input-type=module -e ' *)",
+      "Bash(curl -s -X POST http://localhost:3001/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"info@publicpulse.com.bd\",\"password\":\"Bangladesh@449#\"}' -c /tmp/cfbd-cookies.txt)",
+      "Bash(aws lambda *)",
+      "Bash(curl -s -i 'https://xkryo6bbfmr2mpnotlxayzgat40csrhn.lambda-url.ap-southeast-1.on.aws/api/catalog/packages')",
+      "Bash(curl -s -i 'https://xkryo6bbfmr2mpnotlxayzgat40csrhn.lambda-url.ap-southeast-1.on.aws/api/catalog/packages' -H 'Origin: https://clientfinder.publicpulse.com.bd')",
+      "Bash(curl -s -i 'https://xkryo6bbfmr2mpnotlxayzgat40csrhn.lambda-url.ap-southeast-1.on.aws/health')"
+    ]
+  }
+}

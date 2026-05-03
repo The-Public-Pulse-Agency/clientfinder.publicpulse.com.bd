@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800;900&family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'Hind Siliguri', 'DM Sans', sans-serif;
+    color: white;
+    background: #0F172A;
+    position: relative;
+  }
+  .heading-bn { font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif; letter-spacing: -0.012em; }
+  .en { font-family: 'DM Sans', sans-serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .orb-1 { position: absolute; top: -260px; left: -180px; width: 580px; height: 580px; border-radius: 9999px; filter: blur(80px); opacity: 0.55; background: radial-gradient(circle, rgba(211,47,47,0.85) 0%, transparent 70%); }
+  .orb-2 { position: absolute; bottom: -280px; right: -180px; width: 640px; height: 640px; border-radius: 9999px; filter: blur(90px); opacity: 0.45; background: radial-gradient(circle, rgba(211,47,47,0.7) 0%, transparent 70%); }
+  .grid-tex { position: absolute; inset: 0; opacity: 0.05;
+    background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+    background-size: 36px 36px; }
+
+  .top { position: absolute; top: 36px; left: 60px; right: 60px; display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #D32F2F 0%, #B71C1C 100%); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(211,47,47,0.5); }
+  .logo-mark svg { width: 26px; height: 26px; color: white; }
+  .logo-name { font-weight: 800; font-size: 23px; letter-spacing: -0.02em; }
+  .logo-name .red { color: #FCA5A5; }
+
+  .badge { display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px; border-radius: 9999px; background: rgba(211,47,47,0.18); border: 1px solid rgba(211,47,47,0.4); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FCA5A5; }
+  .badge .dot { width: 8px; height: 8px; border-radius: 9999px; background: #F87171; box-shadow: 0 0 12px rgba(252,113,113,0.8); }
+
+  .hero { position: absolute; top: 168px; left: 60px; right: 60px; z-index: 2; }
+  .pre-headline { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #94A3B8; margin-bottom: 16px; }
+  h1 { font-size: 56px; line-height: 1.08; font-weight: 800; letter-spacing: -0.018em; }
+  h1 .accent { background: linear-gradient(135deg, #FCA5A5, #D32F2F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .underline-accent { position: relative; display: inline-block; }
+  h1 .underline-accent::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: linear-gradient(90deg, #FCA5A5, transparent); border-radius: 99px; }
+
+  .subhead { margin-top: 18px; font-size: 19px; line-height: 1.45; color: rgba(255,255,255,0.78); font-weight: 500; }
+  .subhead .pill { display: inline-block; padding: 1px 10px; border-radius: 7px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); font-weight: 700; color: white; }
+
+  .bottom { position: absolute; bottom: 40px; left: 60px; right: 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; z-index: 2; }
+
+  .price-card {
+    display: flex; align-items: center; gap: 18px;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+  }
+  .price-card .price-label { font-family: 'DM Sans'; font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #94A3B8; line-height: 1; margin-bottom: 6px; }
+  .price-card .price-value { font-size: 38px; font-weight: 900; letter-spacing: -0.02em; color: white; line-height: 1; }
+  .price-card .price-value .currency { color: #FCA5A5; }
+  .price-card .price-divider { width: 1px; align-self: stretch; background: rgba(255,255,255,0.15); }
+  .price-card .meta { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.55; }
+  .price-card .meta strong { color: white; font-weight: 700; }
+
+  .url-strip { display: flex; align-items: center; gap: 12px; }
+  .url-strip .check { width: 26px; height: 26px; border-radius: 9999px; background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.4); display: grid; place-items: center; color: #10B981; font-weight: 900; font-size: 13px; }
+  .url-strip .url { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: rgba(255,255,255,0.6); letter-spacing: 0.01em; }
+  .url-strip .url .domain { color: white; font-weight: 700; }
+
+  .ribbon-line { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 2px; background: linear-gradient(90deg, transparent, rgba(252,165,165,0.6), transparent); }
+</style>
+</head>
+<body>
+  <div class="orb-1"></div>
+  <div class="orb-2"></div>
+  <div class="grid-tex"></div>
+  <div class="ribbon-line"></div>
+
+  <div class="top">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+      </div>
+      <div class="logo-name">Client<span class="red">Finder</span>BD</div>
+    </div>
+    <div class="badge"><span class="dot"></span> Stop Bidding · Start Closing</div>
+  </div>
+
+  <div class="hero">
+    <div class="pre-headline">B2B Outreach Toolkit · Made in Bangladesh</div>
+    <h1 class="heading-bn">
+      Upwork / Fiverr এ proposal <span class="accent">শেষ?</span><br/>
+      সরাসরি ক্লায়েন্টের <span class="underline-accent">inbox</span> এ পৌঁছান।
+    </h1>
+    <div class="subhead">
+      Active <span class="pill">B2B contact</span> pack — bidding ছাড়াই cold email পাঠিয়ে paying client খুঁজে নিন।
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="price-card">
+      <div>
+        <div class="price-label">Starts at</div>
+        <div class="price-value"><span class="currency">৳</span>99</div>
+      </div>
+      <div class="price-divider"></div>
+      <div class="meta">
+        <strong>One-time</strong> payment · <strong>Lifetime</strong> access<br/>
+        <strong>৬০ sec</strong> instant CSV delivery
+      </div>
+    </div>
+
+    <div class="url-strip">
+      <div class="check">✓</div>
+      <div class="url">https://<span class="domain">clientfinder.publicpulse.com.bd</span></div>
+    </div>
+  </div>
+</body>
+</html>
