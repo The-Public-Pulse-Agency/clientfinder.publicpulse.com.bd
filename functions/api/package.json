@@ -8,7 +8,7 @@
     "@aws-sdk/client-ses": "^3.658.0",
     "@aws-sdk/cloudfront-signer": "^3.1036.0",
     "@aws-sdk/s3-request-presigner": "^3.658.0",
-    "@hono/node-server": "^1.13.1",
+    "@hono/node-server": "^2.0.10",
     "@neondatabase/serverless": "^0.10.1",
     "axios": "^1.7.7",
     "bcryptjs": "^2.4.3",
